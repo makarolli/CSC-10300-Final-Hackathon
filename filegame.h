@@ -21,7 +21,9 @@ struct Option {
     string bonusOutcome; 
     int bonusNextScene = 0; 
     string bonusSetFlag = "";
+    int bonusPuzzle = -1;
     bool bonusClaimed = false;  // the bonus can only be earned once
+    bool pointsClaimed = false;
 };
 // Story text + four options to pick
 struct Scene { 
