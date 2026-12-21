@@ -1351,7 +1351,7 @@ bool Game::choosenOption(int choice) {
                               flagUp(selected.flagOutcome) && (score >= selected.minScore);
     // If the condition is met, apply the bonus points and outcome; otherwise, apply the regular points and outcome
     if (conditionMet) {
-        if (selecteed.bonusPuzzle >= 0 && !playPuzzle(selected.bonusPuzzle)) {
+        if (selected.bonusPuzzle >= 0 && !playPuzzle(selected.bonusPuzzle)) {
             cout << "\n You give up, but perhaps you can try again later? \n";
             return true;
         }
