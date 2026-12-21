@@ -1,6 +1,6 @@
 #include "filegame.h"
 #include <iostream>
-#include "puzzle1.h"
+#include "puzzle.h"
 
 Game::Game()
 // The game scenes and options
