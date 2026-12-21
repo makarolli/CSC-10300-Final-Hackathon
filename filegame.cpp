@@ -249,7 +249,7 @@ Game::Game()
                 "and that the current victim had been paying people off to avoid any repercussions.\n"
                 "With that, you closed off the crime scene and returned to your room, as it had become dark.",
                 10,
-                "Has_M1_Document"},
+                "Has_M1_Document", 0},
             {"Inspect bed",
                 2,
                 "You checked the pillows, flipped the mattress, and found nothing.",
@@ -829,7 +829,7 @@ Game::Game()
                 10,
                 "You deciphered the note, and its contents warned you about your room.",
                 27,
-                "Has_Decipher_Note"},
+                "Has_Decipher_Note", 1},
             {"Check desk",
                 1,
                 "You opened your drawers, found your notes, and updated them with what had happened today. Then you went to bed.",
@@ -1034,7 +1034,7 @@ Game::Game()
                 10,
                 "You deciphered the note, and its contents warned you about your room.",
                 33,
-                "Has_Decipher_Note"},
+                "Has_Decipher_Note", 1},
             {"Check desk",
                 1,
                 "You opened your drawers, found your notes, and updated them with what had happened today. Then you went to bed.",
@@ -1204,7 +1204,7 @@ Game::Game()
                 10,
                 "You deciphered the note, and its contents warned you about your room.",
                 38,
-                "Has_Decipher_Note"},
+                "Has_Decipher_Note", 1},
             {"Check desk",
                 1,
                 "You opened your drawers, found your notes, and updated them with what had happened today. Then you went to bed.",
@@ -1351,6 +1351,10 @@ bool Game::choosenOption(int choice) {
                               flagUp(selected.flagOutcome) && (score >= selected.minScore);
     // If the condition is met, apply the bonus points and outcome; otherwise, apply the regular points and outcome
     if (conditionMet) {
+        if (selecteed.bonusPuzzle >= 0 && !playPuzzle(selected.bonusPuzzle)) {
+            cout << "\n You give up, but perhaps you can try again later? \n";
+            return true;
+        }
         selected.bonusClaimed = true;
         if (!selected.bonusSetFlag.empty()) {
             flags.insert(selected.bonusSetFlag);
@@ -1359,7 +1363,10 @@ bool Game::choosenOption(int choice) {
         cout << endl << "[CONDITION UNLOCKED] " << selected.bonusOutcome << endl;
         currentScene = selected.bonusNextScene;
     } else {
-        score += selected.points;
+        if (selected.points <= 0 || !selected.pointsClaimed) {
+            score += selected.points;
+            selected.pointsClaimed = true;
+        }
         cout << endl << selected.outcome << endl;
         currentScene = selected.nextScene;
     }
